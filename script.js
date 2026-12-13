@@ -116,7 +116,7 @@ if (form) {
       ? `${greeting}, Wrack Projects. I would appreciate your guidance in choosing a suitable service for my project. Please let me know what information you need from me. Thank you.`
       : selectedService
         ? `${greeting}, Wrack Projects. I would like to request a quotation for ${selectedService}. Please let me know what information you need to prepare it. Thank you.`
-        : `${greeting}, Wrack Projects. I would like to enquire about your solar, backup power and water services. Please let me know how you can assist. Thank you.`;
+        : `${greeting}, Wrack Projects. I would like to enquire about your installation services. Please let me know how you can assist. Thank you.`;
     const referralDetailValue = referralDetail.value.trim();
     const referralAnswer = referralSource.value === 'Other' && referralDetailValue
       ? `Other (${referralDetailValue})`
@@ -260,4 +260,100 @@ if (form) {
       buttonLabel.textContent = 'Send quote request ';
     }
   });
+}
+
+const brandShowcase = document.querySelector('#equipment-brands');
+if (brandShowcase) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const brandRows = [...brandShowcase.querySelectorAll('.brand-row')];
+  let motionObserver;
+  let resizeObserver;
+  let resizeQueued = false;
+
+  function removeBrandCopies() {
+    brandRows.forEach((row) => {
+      row.querySelectorAll('[data-brand-copy]').forEach((copy) => copy.remove());
+      row.removeAttribute('data-measuring');
+    });
+    brandShowcase.removeAttribute('data-enhanced');
+  }
+
+  async function prepareBrandRows() {
+    if (reducedMotion.matches) {
+      removeBrandCopies();
+      return;
+    }
+
+    const images = brandRows.flatMap((row) => [...row.querySelectorAll('[data-brand-sequence] img')]);
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+
+    if (reducedMotion.matches) {
+      removeBrandCopies();
+      return;
+    }
+
+    brandRows.forEach((row) => {
+      const viewport = row.querySelector('.brand-marquee');
+      const track = row.querySelector('.brand-marquee__track');
+      const sequence = row.querySelector('[data-brand-sequence]');
+      row.querySelectorAll('[data-brand-copy]').forEach((copy) => copy.remove());
+      row.dataset.measuring = 'true';
+
+      const sequenceWidth = sequence.getBoundingClientRect().width;
+      const viewportWidth = viewport.getBoundingClientRect().width;
+      if (!sequenceWidth || !viewportWidth) {
+        row.removeAttribute('data-measuring');
+        return;
+      }
+
+      const copyCount = Math.max(1, Math.ceil(viewportWidth / sequenceWidth));
+      for (let index = 0; index < copyCount; index += 1) {
+        const copy = sequence.cloneNode(true);
+        copy.removeAttribute('data-brand-sequence');
+        copy.dataset.brandCopy = '';
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('img').forEach((image) => {
+          image.alt = '';
+          image.setAttribute('aria-hidden', 'true');
+        });
+        track.append(copy);
+      }
+
+      track.style.setProperty('--brand-sequence-shift', `-${sequenceWidth}px`);
+      track.style.setProperty('--brand-marquee-duration', `${Math.max(32, sequenceWidth / 30)}s`);
+      row.removeAttribute('data-measuring');
+    });
+
+    brandShowcase.dataset.enhanced = 'true';
+  }
+
+  function queueBrandLayout() {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    window.requestAnimationFrame(() => {
+      resizeQueued = false;
+      prepareBrandRows();
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    brandShowcase.dataset.documentHidden = String(document.hidden);
+  });
+
+  if ('IntersectionObserver' in window) {
+    motionObserver = new IntersectionObserver(([entry]) => {
+      brandShowcase.dataset.offscreen = String(!entry.isIntersecting);
+    }, { rootMargin: '120px 0px' });
+    motionObserver.observe(brandShowcase);
+  }
+
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(queueBrandLayout);
+    brandRows.forEach((row) => resizeObserver.observe(row.querySelector('.brand-marquee')));
+  } else {
+    window.addEventListener('resize', queueBrandLayout, { passive: true });
+  }
+
+  reducedMotion.addEventListener('change', queueBrandLayout);
+  prepareBrandRows();
 }
