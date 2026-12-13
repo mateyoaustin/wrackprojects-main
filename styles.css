@@ -349,7 +349,7 @@ address {
   min-block-size: min(760px, calc(100svh - 76px));
   padding-block: var(--space-2xl);
   background-color: var(--color-ink);
-  background-image: linear-gradient(90deg, rgb(6 26 19 / 88%) 0%, rgb(6 26 19 / 68%) 48%, rgb(6 26 19 / 18%) 100%), url("https://images.unsplash.com/photo-1664828113992-8dd7a26275a0?w=1800&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  background-image: linear-gradient(90deg, rgb(6 26 19 / 88%) 0%, rgb(6 26 19 / 68%) 48%, rgb(6 26 19 / 18%) 100%), url("assets/wrack-hero-array-enhanced-v2.jpg");
   background-position: center;
   background-size: cover;
   color: var(--color-paper);
@@ -425,24 +425,26 @@ address {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-lg);
 }
 
 .service-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   align-content: start;
   min-width: 0;
   overflow: clip;
-  border: 1px solid var(--color-rule-2);
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius-card);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
 
 .service-card > img {
   inline-size: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   background: var(--color-paper-2);
 }
@@ -452,38 +454,42 @@ address {
 }
 
 .service-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 100%;
-  gap: var(--space-sm);
+  display: grid;
+  grid-template-rows: minmax(2.36em, auto) minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-height: 0;
+  gap: var(--space-md);
   min-width: 0;
   padding: var(--space-lg);
 }
 
 .service-content h3 {
   max-width: 26ch;
-  font-family: var(--font-body);
-  font-size: var(--text-title);
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  font-size: clamp(1.25rem, 1.35vw, 1.5rem);
+  line-height: 1.18;
+  text-wrap: pretty;
 }
 
 .service-content p {
   width: 100%;
   color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  line-height: 1.65;
+  font-size: var(--text-md);
+  line-height: 1.7;
 }
 
 .service-content .text-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  margin-block-start: auto;
-  padding-block-start: var(--space-sm);
+  min-height: 48px;
+  padding-block-start: var(--space-xs);
   font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    border-color: var(--color-rule-2);
+    transform: translateY(-2px);
+  }
 }
 
 .footnote {
@@ -1004,13 +1010,17 @@ legend {
   .mobile-nav {
     display: block;
   }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 960px) {
   :root {
     --gutter: 32px;
-    --section-gap: 96px;
-    --section-gap-s: 80px;
+    --section-gap: 72px;
+    --section-gap-s: 56px;
   }
 
   .hero {
@@ -1026,8 +1036,8 @@ legend {
 @media (max-width: 720px) {
   :root {
     --gutter: 24px;
-    --section-gap: 72px;
-    --section-gap-s: 56px;
+    --section-gap: 56px;
+    --section-gap-s: 40px;
     --text-display: clamp(2.75rem, 11vw, 4rem);
     --text-section: clamp(2rem, 8vw, 2.75rem);
     --text-lead: 1.125rem;
@@ -1175,7 +1185,7 @@ legend {
 
   .service-card > img {
     max-block-size: 220px;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
   }
 
   .gallery-grid {
@@ -1214,6 +1224,28 @@ legend {
 
   .form-actions .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-content {
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+  }
+
+  .service-content h3 {
+    font-size: var(--text-title);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    transition: none;
   }
 }
 

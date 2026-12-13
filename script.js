@@ -14,8 +14,13 @@ document.addEventListener('click', (event) => {
 const updateActiveLink = () => {
   const hash = location.hash || '#top';
   const active = hash === '#quote' ? '#contact' : hash;
+  const normalizePath = (path) => path.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
+  const currentPath = normalizePath(location.pathname);
   document.querySelectorAll('.desktop-nav a, .mobile-nav a').forEach((link) => {
-    if (link.hash === active) link.setAttribute('aria-current', 'location');
+    const linkUrl = new URL(link.href, location.href);
+    const linkPath = normalizePath(linkUrl.pathname);
+    if (!linkUrl.hash && linkPath === currentPath) link.setAttribute('aria-current', 'page');
+    else if (linkUrl.hash === active && linkPath === currentPath) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 };
@@ -223,8 +228,8 @@ if (form) {
     pending = true;
     submit.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    buttonLabel.textContent = 'Sending request ';
-    report('Sending your quote request…');
+    buttonLabel.textContent = 'Sending quotation request ';
+    report('Sending your quotation request…');
     try {
       const payload = Object.fromEntries(new FormData(form));
       const referralValue = referralSource.value;
@@ -257,7 +262,7 @@ if (form) {
       pending = false;
       submit.disabled = false;
       form.removeAttribute('aria-busy');
-      buttonLabel.textContent = 'Send quote request ';
+      buttonLabel.textContent = 'Send quotation request ';
     }
   });
 }
