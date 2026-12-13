@@ -14,15 +14,20 @@
   <meta property="og:url" content="https://wrackprojects.co.zw/request-a-quote.html">
   <link rel="icon" href="assets/sun-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=quotation-flow-20261213-1">
-  <script src="script.js?v=quotation-flow-20261213-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=towns-3">
+  <script src="script.js?v=towns-3" defer></script>
 </head>
 <body class="quote-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="Wrack Projects home"><img src="assets/sun-mark.svg" width="34" height="34" alt="">Wrack Projects</a>
-      <a class="button header-cta" href="/">Back to services</a>
+      <a class="brand" href="index.html"><img src="assets/sun-mark.svg" width="34" height="34" alt="">Wrack Projects</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="services.html">Services</a><a href="index.html#equipment-brands">Solar equipment brands</a><a href="gallery/index.html">Projects</a><a href="about.html">About</a><a href="request-a-quote.html#contact">Contact</a></nav>
+      <a class="button header-cta" href="request-a-quote.html#contact">Request a quotation</a>
+      <details class="mobile-nav">
+        <summary>Menu <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav aria-label="Mobile navigation"><a href="services.html">Services</a><a href="index.html#equipment-brands">Solar equipment brands</a><a href="gallery/index.html">Projects</a><a href="about.html">About</a><a href="request-a-quote.html#contact">Contact</a></nav>
+      </details>
     </div>
   </header>
   <main id="main">
@@ -30,8 +35,6 @@
       <div class="shell quote-page-shell">
         <div class="contact-copy quote-page-intro">
           <h1 id="quote">Request a quotation</h1>
-          <p>Choose an installation and tell us where the project is located.</p>
-          <p class="quote-page-next-step">We’ll contact you to discuss your requirements and the quotation.</p>
         </div>
         <form class="quote-form" name="solar-enquiry" method="POST" action="https://api.web3forms.com/submit" aria-labelledby="quote">
           <input type="hidden" name="access_key" value="1d2f6afe-2884-45e0-9047-efa9c750d106">
@@ -39,34 +42,107 @@
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
           <fieldset class="project-details"><legend>Project details</legend>
             <div class="form-row">
-              <div class="field"><label for="name">Full name <span>(required)</span></label><input id="name" name="name" autocomplete="name" maxlength="120" required aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
-              <div class="field"><label for="location">Project location <span>(optional)</span></label><input id="location" name="location" autocomplete="address-level2" maxlength="160"></div>
-            </div>
-            <div class="field"><label for="project-type">Required service <span>(required)</span></label><select id="project-type" name="Project Type" required aria-describedby="project-type-error">
+            <div class="field"><label for="project-type">Service <span>(required)</span></label><select id="project-type" name="Project Type" required aria-describedby="project-type-error">
               <option value="">Select a service</option>
-              <option value="Solar PV Installation">Solar PV Installation</option>
-              <option value="Battery Storage and Backup">Battery Storage and Backup</option>
-              <option value="Borehole Pumping Systems">Borehole Pumping Systems</option>
-              <option value="Off-grid power">Off-grid power</option>
-              <option value="Battery, inverter or generator upgrade">Battery, inverter or generator upgrade</option>
-              <option value="Maintenance or repairs">Maintenance or repairs</option>
-              <option value="Solar geyser or water heating">Solar geyser or water heating</option>
-              <option value="Solar security or street lighting">Solar security or street lighting</option>
-              <option value="Electric Fencing and Razor Wire Installation">Electric Fencing and Razor Wire Installation</option>
-              <option value="Gate Automation and Remote Controls">Gate Automation and Remote Controls</option>
-              <option value="Electrical Conduit and Wiring">Electrical Conduit and Wiring</option>
-              <option value="Decorative Lighting Installation">Decorative Lighting Installation</option>
-              <option value="Grid-tied solar or net metering">Grid-tied solar or net metering</option>
-              <option value="Help me choose">Help me choose</option>
+              <option value="Solar PV Installation" data-hint="List the appliances you want to power and how long you use them each day.">Solar PV Installation</option>
+              <option value="Battery Storage and Backup" data-hint="Which appliances need backup, and for how many hours?">Battery Storage and Backup</option>
+              <option value="Borehole Pumping Systems" data-hint="Include the borehole depth, tank height and daily water needs if known.">Borehole Pumping Systems</option>
+              <option value="Off-grid power" data-hint="Describe the property and what needs power away from the grid.">Off-grid power</option>
+              <option value="Battery, inverter or generator upgrade" data-hint="List your current equipment and what you want to upgrade.">Battery, inverter or generator upgrade</option>
+              <option value="Maintenance or repairs" data-hint="Describe the fault and when it started.">Maintenance or repairs</option>
+              <option value="Solar geyser or water heating" data-hint="How many people use hot water, and what heating system do you have?">Solar geyser or water heating</option>
+              <option value="Solar security or street lighting" data-hint="Describe the area to light and the number of lights needed.">Solar security or street lighting</option>
+              <option value="Electric Fencing and Razor Wire Installation" data-hint="Estimate the boundary length and describe the existing wall or fence.">Electric Fencing and Razor Wire Installation</option>
+              <option value="Gate Automation and Remote Controls" data-hint="Does the gate slide or swing? Include its width if known.">Gate Automation and Remote Controls</option>
+              <option value="Electrical Conduit and Wiring" data-hint="List the rooms, sockets and lighting points that need wiring.">Electrical Conduit and Wiring</option>
+              <option value="Decorative Lighting Installation" data-hint="Describe the rooms, light fittings and how many you need.">Decorative Lighting Installation</option>
+              <option value="Grid-tied solar or net metering" data-hint="Describe your solar system and what you want to connect to the grid.">Grid-tied solar or net metering</option>
+              <option value="Help me choose" data-hint="Tell us what problem you want to solve and what you already have.">Help me choose</option>
             </select><p class="field-error" id="project-type-error"></p></div>
-            <div class="field"><label for="message">Project requirements <span>(optional)</span></label><p class="field-hint" id="message-hint">For example, what needs power or pumping, or what equipment is already on site.</p><textarea id="message" name="message" rows="4" maxlength="2500" aria-describedby="message-hint"></textarea></div>
+              <div class="field town-field"><label for="location">Project location <span>(optional)</span></label><input id="location" name="location" placeholder="Type a town or city" autocomplete="off" maxlength="160" list="towns"><datalist id="towns">
+                <option value="Beitbridge"></option>
+                <option value="Bindura"></option>
+                <option value="Bulawayo"></option>
+                <option value="Chegutu"></option>
+                <option value="Chinhoyi"></option>
+                <option value="Chipinge"></option>
+                <option value="Chiredzi"></option>
+                <option value="Chitungwiza"></option>
+                <option value="Gokwe"></option>
+                <option value="Gwanda"></option>
+                <option value="Gweru"></option>
+                <option value="Harare"></option>
+                <option value="Hwange"></option>
+                <option value="Kadoma"></option>
+                <option value="Kariba"></option>
+                <option value="Karoi"></option>
+                <option value="Kwekwe"></option>
+                <option value="Lupane"></option>
+                <option value="Marondera"></option>
+                <option value="Masvingo"></option>
+                <option value="Mazowe"></option>
+                <option value="Mbare"></option>
+                <option value="Mount Darwin"></option>
+                <option value="Mutare"></option>
+                <option value="Mutoko"></option>
+                <option value="Norton"></option>
+                <option value="Plumtree"></option>
+                <option value="Redcliff"></option>
+                <option value="Rusape"></option>
+                <option value="Ruwa"></option>
+                <option value="Shurugwi"></option>
+                <option value="Victoria Falls"></option>
+                <option value="Zvishavane"></option>
+              </datalist>
+                <ul id="town-options" role="listbox" aria-label="Zimbabwean towns and cities" hidden></ul>
+              </div>
+            </div>
+            <div class="field"><label for="message">Project requirements <span>(optional)</span></label><textarea id="message" name="message" rows="3" maxlength="2500" placeholder="Describe the work you need and any equipment you already have."></textarea></div>
           </fieldset>
-          <fieldset class="contact-details"><legend>Contact details</legend><p id="contact-help">At least one is required: enter a phone or WhatsApp number, an email address, or both.</p>
+          <fieldset class="contact-details"><legend>Contact details</legend>
+<div class="field"><label for="name">Full name <span>(required)</span></label><input id="name" name="name" autocomplete="name" maxlength="120" required aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
             <div class="form-row">
-              <div class="field"><label for="phone">Phone or WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="contact-help phone-error"><p class="field-error" id="phone-error"></p></div>
-              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="contact-help email-error"><p class="field-error" id="email-error"></p></div>
+              <div class="field"><label for="phone">Phone or WhatsApp</label><div class="phone-entry">
+                <input id="phone-prefix" aria-label="Country calling code" type="tel" autocomplete="tel-country-code" value="+263" list="calling-codes" maxlength="4">
+                <datalist id="calling-codes">
+                  <option value="+263" data-zones="Africa/Harare" label="Zimbabwe"></option>
+                  <option value="+27" data-zones="Africa/Johannesburg" label="South Africa"></option>
+                  <option value="+267" data-zones="Africa/Gaborone" label="Botswana"></option>
+                  <option value="+260" data-zones="Africa/Lusaka" label="Zambia"></option>
+                  <option value="+258" data-zones="Africa/Maputo" label="Mozambique"></option>
+                  <option value="+264" data-zones="Africa/Windhoek" label="Namibia"></option>
+                  <option value="+265" data-zones="Africa/Blantyre" label="Malawi"></option>
+                  <option value="+254" data-zones="Africa/Nairobi" label="Kenya"></option>
+                  <option value="+255" data-zones="Africa/Dar_es_Salaam" label="Tanzania"></option>
+                  <option value="+256" data-zones="Africa/Kampala" label="Uganda"></option>
+                  <option value="+234" data-zones="Africa/Lagos" label="Nigeria"></option>
+                  <option value="+233" data-zones="Africa/Accra" label="Ghana"></option>
+                  <option value="+44" data-zones="Europe/London" label="United Kingdom"></option>
+                  <option value="+1" data-zones="America/New_York America/Chicago America/Los_Angeles America/Toronto America/Vancouver America/Denver America/Phoenix" label="USA and Canada"></option>
+                  <option value="+61" data-zones="Australia/Sydney Australia/Perth Australia/Melbourne Australia/Brisbane Australia/Adelaide" label="Australia"></option>
+                  <option value="+64" data-zones="Pacific/Auckland" label="New Zealand"></option>
+                  <option value="+353" data-zones="Europe/Dublin" label="Ireland"></option>
+                  <option value="+971" data-zones="Asia/Dubai" label="United Arab Emirates"></option>
+                  <option value="+91" data-zones="Asia/Kolkata Asia/Calcutta" label="India"></option>
+                  <option value="+86" data-zones="Asia/Shanghai" label="China"></option>
+                  <option value="+49" data-zones="Europe/Berlin" label="Germany"></option>
+                  <option value="+33" data-zones="Europe/Paris" label="France"></option>
+                </datalist>
+                <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="30" aria-describedby="phone-error">
+              </div><p class="field-error" id="phone-error"></p></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
             </div>
           </fieldset>
+          <div class="form-row">
+          <div class="field">
+            <label for="preference">Preferred contact method</label>
+            <select id="preference" name="Preferred contact method">
+              <option value="">No preference</option>
+              <option>WhatsApp</option>
+              <option>Phone</option>
+              <option>Email</option>
+            </select>
+          </div>
           <div class="field">
             <label for="referral-source">Where did you hear about us? <span>(optional)</span></label>
             <select id="referral-source" name="Where did you hear about us?" aria-describedby="referral-source-error">
@@ -80,12 +156,13 @@
               <option value="Other">Other</option>
             </select><p class="field-error" id="referral-source-error"></p>
           </div>
+          </div>
           <div class="field" id="referral-detail-field" hidden>
             <label for="referral-detail">Please specify</label>
             <input id="referral-detail" name="Please specify" type="text" autocomplete="off" disabled>
           </div>
           <noscript><p>Your name and service are required. Include a phone number or email address so we can respond. Referral source is optional.</p></noscript>
-          <p class="footnote">We use your contact details to respond to your enquiry. Read our <a href="/privacy.html">privacy notice</a>.</p>
+          <p class="footnote">We use your contact details to respond to your enquiry. Read our <a href="privacy.html">privacy notice</a>.</p>
           <p class="form-status" role="status" aria-live="polite"><span data-form-message></span><span data-form-fallback hidden> Your details are still in this form. You can also <a href="tel:+263715307222">call +263 71 530 7222</a>, <a href="https://wa.me/263715307222">message us on WhatsApp</a>, or <a href="mailto:wrackprojects@gmail.com">email wrackprojects@gmail.com</a>.</span></p>
           <div class="form-actions">
             <button class="button" type="submit">Send quotation request <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button>
@@ -101,19 +178,19 @@
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div class="footer-contact-block">
-        <a class="brand footer-brand" href="/"><img src="assets/sun-mark.svg" width="40" height="40" alt="">Wrack Projects</a>
-        <p>Solar PV, borehole pumping, electric fencing, automated gates and electrical installations in Zimbabwe.</p>
+        <a class="brand footer-brand" href="index.html"><img src="assets/sun-footer.svg" width="40" height="40" alt="">Wrack Projects</a>
+        <p>Solar, water, security and electrical installations in Zimbabwe.</p>
       </div>
       <div class="footer-direct">
-        <h2>Contact</h2>
-        <div class="footer-direct-actions" aria-label="Direct contact options">
-          <a href="tel:+263715307222" aria-label="Call +263 71 530 7222" title="Call +263 71 530 7222"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1v3.49a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02l-2.2 2.21Z"/></svg></a>
-          <a href="https://wa.me/263715307222" data-whatsapp-enquiry target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Wrack Projects" title="WhatsApp Wrack Projects"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.19L2 22l4.94-1.52A9.96 9.96 0 1 0 12.04 2Zm5.82 14.18c-.25.7-1.45 1.34-2.02 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.82-.38h.59c.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.39-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.17 1.46Z"/></svg></a>
-          <a href="mailto:wrackprojects@gmail.com" aria-label="Email wrackprojects@gmail.com" title="Email wrackprojects@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg></a>
+        <h2 class="visually-hidden">Contact</h2>
+        <div class="footer-direct-actions" role="group" aria-label="Direct contact options">
+          <a href="tel:+263715307222" aria-label="Call +263 71 530 7222" title="Call +263 71 530 7222"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1v3.49a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02l-2.2 2.21Z"/></svg><span>Call</span></a>
+          <a href="https://wa.me/263715307222" data-whatsapp-enquiry target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Wrack Projects" title="WhatsApp Wrack Projects"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.19L2 22l4.94-1.52A9.96 9.96 0 1 0 12.04 2Zm5.82 14.18c-.25.7-1.45 1.34-2.02 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.82-.38h.59c.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.39-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.17 1.46Z"/></svg><span>WhatsApp</span></a>
+          <a href="mailto:wrackprojects@gmail.com" aria-label="Email wrackprojects@gmail.com" title="Email wrackprojects@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg><span>Email</span></a>
         </div>
       </div>
     </div>
-    <div class="shell footer-bottom"><p class="footer-copyright">© <span id="year">2026</span> Wrack Projects</p><a href="/privacy.html">Privacy notice</a></div>
+    <div class="shell footer-bottom"><p class="footer-copyright">© <span id="year">2026</span> Wrack Projects</p><a href="privacy.html">Privacy notice</a></div>
   </footer>
   <button class="back-to-top" type="button" aria-label="Back to top" tabindex="-1" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
 </body>

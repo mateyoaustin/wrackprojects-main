@@ -91,10 +91,138 @@ if (enquiryResult) {
 
 const form = document.querySelector('form.quote-form');
 if (form) {
+  const requirements = form.querySelector('#message');
   const name = form.elements.namedItem('name');
   const phone = form.elements.namedItem('phone');
+  const prefix = form.querySelector('#phone-prefix');
   const email = form.elements.namedItem('email');
   const service = form.querySelector('#project-type');
+  const preference = form.querySelector('#preference');
+  const site = form.querySelector('#location');
+  const countries = Array.from(prefix.list.options);
+  const townNames = Array.from(site.list.options, option => option.value);
+  const towns = new Set(townNames.map(town => town.toLowerCase()));
+  const townList = form.querySelector('#town-options');
+  site.removeAttribute('list');
+  site.setAttribute('role', 'combobox');
+  site.setAttribute('aria-autocomplete', 'list');
+  site.setAttribute('aria-controls', townList.id);
+  site.setAttribute('aria-expanded', 'false');
+  let activeTown = -1;
+
+  function closeTowns() {
+    activeTown = -1;
+    townList.hidden = true;
+    site.setAttribute('aria-expanded', 'false');
+    site.removeAttribute('aria-activedescendant');
+  }
+
+  function showTowns() {
+    closeTowns();
+    const query = site.value.trim().toLowerCase();
+    const matches = townNames.filter(town => town.toLowerCase().startsWith(query));
+    townList.replaceChildren();
+    if (!matches.length) return;
+    matches.forEach((town, index) => {
+      const item = document.createElement('li');
+      item.id = 'town-' + index;
+      item.setAttribute('role', 'option');
+      item.textContent = town;
+      townList.append(item);
+    });
+    townList.hidden = false;
+    townList.scrollTop = 0;
+    site.setAttribute('aria-expanded', 'true');
+  }
+
+  function selectTown(item) {
+    site.value = item.textContent;
+    suggestCode();
+    closeTowns();
+  }
+
+  site.addEventListener('focus', showTowns);
+  site.addEventListener('click', () => {
+    if (townList.hidden) showTowns();
+  });
+  site.addEventListener('input', showTowns);
+  site.addEventListener('blur', closeTowns);
+  form.addEventListener('reset', closeTowns);
+  townList.addEventListener('mousedown', event => event.preventDefault());
+  townList.addEventListener('click', event => {
+    const item = event.target.closest('[role="option"]');
+    if (item) selectTown(item);
+  });
+  site.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') return closeTowns();
+    if (event.key === 'Enter' && activeTown >= 0) {
+      event.preventDefault();
+      return selectTown(townList.children[activeTown]);
+    }
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    if (townList.hidden) showTowns();
+    if (townList.hidden) return;
+    event.preventDefault();
+    const items = townList.children;
+    items[activeTown]?.removeAttribute('aria-selected');
+    activeTown = event.key === 'ArrowDown'
+      ? (activeTown + 1) % items.length
+      : activeTown <= 0 ? items.length - 1 : activeTown - 1;
+    const option = items[activeTown];
+    option.setAttribute('aria-selected', 'true');
+    site.setAttribute('aria-activedescendant', option.id);
+    option.scrollIntoView({ block: 'nearest' });
+  });
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const initialCode = countries.find(option => option.dataset.zones?.split(' ').includes(zone))?.value || '+263';
+  let manualCode = false;
+
+  function suggestCode() {
+    if (manualCode || phone.value.trim()) return;
+    const parts = site.value.toLowerCase().split(',').map(part => part.trim());
+    const country = countries.find(option => parts.includes(option.label.toLowerCase()));
+    prefix.value = country?.value || (parts.some(part => towns.has(part)) ? '+263' : initialCode);
+  }
+
+  function updatePrefix() {
+    const value = phone.value.trim();
+    const digits = value.replace(/\D/g, '');
+    const international = /^(?:\+|00)/.test(value);
+    const bareZimbabwe = (!manualCode || prefix.value === '+263') && /^263\d{9}$/.test(digits);
+    if (!international && !bareZimbabwe) return;
+    const full = '+' + digits.replace(/^00/, '');
+    const match = countries.find(option => full.startsWith(option.value));
+    if (match && full.length > match.value.length && full.length <= 16) {
+      prefix.value = match.value;
+      phone.value = full.slice(match.value.length);
+      manualCode = true;
+    }
+  }
+
+  function internationalPhone() {
+    const value = phone.value.trim();
+    if (!value || !/^\+?[\d\s().-]+$/.test(value)) return value;
+    const digits = value.replace(/\D/g, '');
+    if (/^(?:\+|00)/.test(value)) return '+' + digits.replace(/^00/, '');
+    const code = prefix.value.trim().replace(/^\+/, '');
+    if (!/^[1-9]\d{0,2}$/.test(code)) return 'invalid';
+    return '+' + code + (code === '39' ? digits : digits.replace(/^0/, ''));
+  }
+
+  prefix.addEventListener('focus', () => prefix.select());
+  prefix.addEventListener('input', () => {
+    manualCode = true;
+    showError(phone, '');
+  });
+  prefix.addEventListener('change', () => {
+    if (/^\d+$/.test(prefix.value)) prefix.value = '+' + prefix.value;
+  });
+  site.addEventListener('input', suggestCode);
+  phone.addEventListener('change', updatePrefix);
+  window.addEventListener('pageshow', suggestCode);
+  suggestCode();
+
   const referralSource = form.querySelector('#referral-source');
   const referralDetailField = form.querySelector('#referral-detail-field');
   const referralDetail = form.querySelector('#referral-detail');
@@ -129,13 +257,63 @@ if (form) {
     const message = referralAnswer
       ? `${enquiryMessage}\n\nWhere did you hear about us? ${referralAnswer}`
       : enquiryMessage;
-    const href = `https://wa.me/263715307222?text=${encodeURIComponent(message)}`;
+    const href = `https://wa.me/263715307222?text=${encodeURIComponent(preference.value ? message + '\nPreferred contact method: ' + preference.value : message)}`;
     whatsappEnquiryLinks.forEach((link) => link.setAttribute('href', href));
   }
   const requestedService = new URLSearchParams(window.location.search).get('service');
   if (requestedService && [...service.options].some((option) => option.value === requestedService)) {
     service.value = requestedService;
   }
+  const defaultHint = requirements.placeholder;
+  function updateHint() {
+    requirements.placeholder = service.selectedOptions[0]?.dataset.hint || defaultHint;
+  }
+  updateHint();
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (requirements?.placeholder && !motion.matches && 'IntersectionObserver' in window) {
+    const hint = requirements.placeholder;
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (requirements.value || requirements.matches(':focus') || motion.matches) {
+        finishHint();
+        return;
+      }
+      let length = 1;
+      requirements.placeholder = hint.slice(0, length);
+      timer = setInterval(() => {
+        if (++length >= hint.length || requirements.value) {
+          finishHint();
+          return;
+        }
+        requirements.placeholder = hint.slice(0, length);
+      }, 35);
+    });
+
+    function finishHint() {
+      clearInterval(timer);
+      observer.disconnect();
+      requirements.placeholder = hint;
+      service.removeEventListener('change', finishHint);
+      requirements.removeEventListener('focus', finishHint);
+      requirements.removeEventListener('input', finishHint);
+      motion.removeEventListener('change', finishHint);
+    }
+
+    service.addEventListener('change', finishHint, { once: true });
+    requirements.addEventListener('focus', finishHint);
+    requirements.addEventListener('input', finishHint);
+    motion.addEventListener('change', finishHint);
+    observer.observe(requirements);
+  }
+
+  service.addEventListener('change', updateHint);
+  preference.addEventListener('change', () => {
+    showError(phone, '');
+    showError(email, '');
+    updateWhatsAppEnquiryLinks();
+  });
   updateWhatsAppEnquiryLinks();
   service.addEventListener('change', updateWhatsAppEnquiryLinks);
 
@@ -157,7 +335,12 @@ if (form) {
     referralDetail.disabled = true;
     referralDetail.value = '';
     showError(referralSource, '');
-    window.setTimeout(updateWhatsAppEnquiryLinks, 0);
+    manualCode = false;
+    window.setTimeout(() => {
+      suggestCode();
+      updateHint();
+      updateWhatsAppEnquiryLinks();
+    }, 0);
   });
 
   function showError(field, message) {
@@ -186,9 +369,10 @@ if (form) {
   });
 
   function validate() {
-    const number = phone.value.trim();
+    updatePrefix();
+    const number = internationalPhone();
     const digits = number.replace(/\D/g, '');
-    const phoneValid = /^\+?[\d\s().-]+$/.test(number) && digits.length >= 7 && digits.length <= 15;
+    const phoneValid = /^\+?[\d\s().-]+$/.test(number) && digits.replace(/^263/, '').length >= 7 && digits.length <= 15;
     const emailValid = email.value !== '' && email.validity.valid;
     const errors = new Map([
       [name, name.value.trim() ? '' : 'Enter your full name.'],
@@ -196,7 +380,13 @@ if (form) {
       [email, email.value && !emailValid ? 'Enter a valid email address.' : ''],
       [service, service.value ? '' : 'Select a service or choose “Help me choose”.']
     ]);
-    if (!number && !email.value) errors.set(phone, 'Enter a telephone number or an email address.');
+    if (preference.value === 'Email' && !email.value) {
+      errors.set(email, 'Enter an email address for your preferred reply.');
+    } else if (['WhatsApp', 'Phone'].includes(preference.value) && !number) {
+      errors.set(phone, 'Enter a number for your preferred reply.');
+    } else if (!number && !email.value) {
+      errors.set(phone, 'Enter a telephone number or an email address.');
+    }
     for (const [field, message] of errors) showError(field, message);
     return [...errors].find(([, message]) => message)?.[0];
   }
@@ -232,6 +422,7 @@ if (form) {
     report('Sending your quotation request…');
     try {
       const payload = Object.fromEntries(new FormData(form));
+      payload.phone = internationalPhone();
       const referralValue = referralSource.value;
       const referralDetailValue = referralDetail.value.trim();
       delete payload['Please specify'];
@@ -297,38 +488,71 @@ if (brandShowcase) {
       return;
     }
 
-    brandRows.forEach((row) => {
+    // Keep the entire span of shared logos visible for less than half
+    // a cycle per row, with the two spans centred half a cycle apart.
+    const brandKey = image => image.alt.trim().toLowerCase() || image.src;
+    const shared = new Set(images.map(brandKey));
+    for (const row of brandRows) {
+      const keys = new Set([...row.querySelectorAll('[data-brand-sequence] img')].map(brandKey));
+      for (const key of shared) {
+        if (!keys.has(key)) shared.delete(key);
+      }
+    }
+    const isShared = image => shared.has(brandKey(image));
+    const cycles = brandRows.map((row) => {
       const viewport = row.querySelector('.brand-marquee');
       const track = row.querySelector('.brand-marquee__track');
       const sequence = row.querySelector('[data-brand-sequence]');
       row.querySelectorAll('[data-brand-copy]').forEach((copy) => copy.remove());
       row.dataset.measuring = 'true';
 
-      const sequenceWidth = sequence.getBoundingClientRect().width;
-      const viewportWidth = viewport.getBoundingClientRect().width;
-      if (!sequenceWidth || !viewportWidth) {
-        row.removeAttribute('data-measuring');
-        return;
-      }
-
-      const copyCount = Math.max(1, Math.ceil(viewportWidth / sequenceWidth));
-      for (let index = 0; index < copyCount; index += 1) {
-        const copy = sequence.cloneNode(true);
+      function duplicate(source) {
+        const copy = source.cloneNode(true);
         copy.removeAttribute('data-brand-sequence');
         copy.dataset.brandCopy = '';
         copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('img').forEach((image) => {
-          image.alt = '';
-          image.setAttribute('aria-hidden', 'true');
-        });
         track.append(copy);
+        return copy;
       }
 
-      track.style.setProperty('--brand-sequence-shift', `-${sequenceWidth}px`);
-      track.style.setProperty('--brand-marquee-duration', `${Math.max(32, sequenceWidth / 30)}s`);
+      const marks = [...sequence.querySelectorAll("img")].filter(isShared);
+      const viewWidth = viewport.getBoundingClientRect().width;
+      const bounds = sequence.getBoundingClientRect();
+      const rects = marks.map(mark => mark.getBoundingClientRect());
+      const left = rects.length ? Math.min(...rects.map(rect => rect.left)) : bounds.left;
+      const right = rects.length ? Math.max(...rects.map(rect => rect.right)) : bounds.left;
+      const centre = (left + right) / 2 - bounds.left;
+      const cycle = [sequence];
+      let width = bounds.width;
+      const minimum = 2 * (viewWidth + (right - left) + 16);
+      while (width > 0 && width < minimum) {
+        const extra = duplicate(sequence);
+        extra.querySelectorAll('img').forEach(image => {
+          if (isShared(image)) image.closest('li').remove();
+        });
+        if (!extra.childElementCount) {
+          extra.remove();
+          break;
+        }
+        const extraWidth = extra.getBoundingClientRect().width;
+        if (!extraWidth) break;
+        width += extraWidth;
+        cycle.push(extra);
+      }
+      cycle.forEach(duplicate);
       row.removeAttribute('data-measuring');
+
+      const offset = width ? (centre - viewWidth / 2) / width : 0;
+      const phase = row.dataset.direction === 'left' ? offset : 0.5 - offset;
+      return { track, width, phase };
     });
 
+    const duration = Math.max(32, ...cycles.map(({ width }) => width / 30));
+    cycles.forEach(({ track, width, phase }) => {
+      track.style.setProperty('--brand-sequence-shift', `-${width}px`);
+      track.style.setProperty('--brand-marquee-duration', `${duration}s`);
+      track.style.animationDelay = `-${(phase + 1) % 1 * duration}s`;
+    });
     brandShowcase.dataset.enhanced = 'true';
   }
 
