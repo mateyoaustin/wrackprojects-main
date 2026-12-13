@@ -127,6 +127,10 @@ if (form) {
     const href = `https://wa.me/263715307222?text=${encodeURIComponent(message)}`;
     whatsappEnquiryLinks.forEach((link) => link.setAttribute('href', href));
   }
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  if (requestedService && [...service.options].some((option) => option.value === requestedService)) {
+    service.value = requestedService;
+  }
   updateWhatsAppEnquiryLinks();
   service.addEventListener('change', updateWhatsAppEnquiryLinks);
 
@@ -167,18 +171,12 @@ if (form) {
     link.addEventListener('click', (event) => {
       updateWhatsAppEnquiryLinks();
       const missingService = link === whatsappCta && !service.value;
-      const missingReferralSource = !referralSource.value;
-      if (!missingService && !missingReferralSource) return;
+      if (!missingService) return;
 
       event.preventDefault();
-      showError(service, missingService ? 'Select a service or choose “Help me choose”.' : '');
-      showError(referralSource, missingReferralSource ? 'Select where you heard about us.' : '');
-      report(missingService && missingReferralSource
-        ? 'Choose a service and where you heard about us; both will be included in your WhatsApp message.'
-        : missingService
-          ? 'Choose a service first; it will be included in your WhatsApp message.'
-          : 'Choose where you heard about us; it will be included in your WhatsApp message.');
-      (missingService ? service : referralSource).focus();
+      showError(service, 'Select a service or choose “Help me choose”.');
+      report('Choose a service first; it will be included in your WhatsApp message.');
+      service.focus();
     });
   });
 
@@ -191,8 +189,7 @@ if (form) {
       [name, name.value.trim() ? '' : 'Enter your full name.'],
       [phone, number && !phoneValid ? 'Enter a valid telephone number, including the area or country code where applicable.' : ''],
       [email, email.value && !emailValid ? 'Enter a valid email address.' : ''],
-      [service, service.value ? '' : 'Select a service or choose “Help me choose”.'],
-      [referralSource, referralSource.value ? '' : 'Select where you heard about us.']
+      [service, service.value ? '' : 'Select a service or choose “Help me choose”.']
     ]);
     if (!number && !email.value) errors.set(phone, 'Enter a telephone number or an email address.');
     for (const [field, message] of errors) showError(field, message);
@@ -201,14 +198,6 @@ if (form) {
 
   form.noValidate = true;
   email.required = false;
-
-  document.querySelectorAll('[data-service]').forEach((link) => {
-    link.addEventListener('click', () => {
-      service.value = link.dataset.service;
-      showError(service, '');
-      updateWhatsAppEnquiryLinks();
-    });
-  });
 
   form.addEventListener('input', (event) => {
     const field = event.target;
@@ -234,8 +223,8 @@ if (form) {
     pending = true;
     submit.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    buttonLabel.textContent = 'Sending enquiry ';
-    report('Sending your enquiry…');
+    buttonLabel.textContent = 'Sending request ';
+    report('Sending your quote request…');
     try {
       const payload = Object.fromEntries(new FormData(form));
       const referralValue = referralSource.value;
@@ -261,14 +250,14 @@ if (form) {
       } catch {
         // Continue to the confirmation page if storage is unavailable.
       }
-      location.assign('thank-you.html');
+      location.assign('/thank-you.html');
     } catch {
       report('We could not confirm receipt. Your details are still here. Try again or contact us by phone or email.', true);
     } finally {
       pending = false;
       submit.disabled = false;
       form.removeAttribute('aria-busy');
-      buttonLabel.textContent = 'Send enquiry ';
+      buttonLabel.textContent = 'Send quote request ';
     }
   });
 }

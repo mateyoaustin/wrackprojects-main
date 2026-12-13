@@ -800,6 +800,7 @@ legend {
   margin-block-end: var(--space-2xs);
 }
 
+.field-hint,
 #contact-help {
   margin-block: 0 var(--space-sm);
   color: var(--color-muted);
@@ -1595,4 +1596,34 @@ legend {
   margin-block-start: var(--space-lg);
   padding-block-start: var(--space-md);
   border-block-start: 1px solid var(--color-rule);
+}
+
+.quote-page-section {
+  min-block-size: calc(100svh - 5rem);
+}
+
+.quote-page-shell {
+  max-inline-size: 58rem;
+}
+
+.quote-page-intro {
+  max-inline-size: 42rem;
+  margin-block-end: var(--space-xl);
+}
+
+.quote-page-intro > p {
+  margin-block-start: var(--space-sm);
+  color: var(--color-ink-2);
+  font-size: var(--text-lead);
+}
+
+.quote-page-intro > .quote-page-next-step {
+  margin-block-start: var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+
+.quote-page-shell > .quote-form {
+  inline-size: min(100%, 54rem);
+  margin-inline: auto;
 }
