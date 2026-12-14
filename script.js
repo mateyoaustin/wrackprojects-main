@@ -31,7 +31,7 @@ const backToTop = document.querySelector('.back-to-top');
 if (backToTop) {
   backToTop.classList.add('is-floating');
   const actions = [...document.querySelectorAll(
-    '.section-heading > :is(a, button), .form-actions, .faq-list summary, .load-planner summary'
+    '.section-heading > a, .form-actions, .faq-list summary, .load-planner summary, .footer-grid a, .footer-bottom a:not(.back-to-top)'
   )];
   function updateBackToTop() {
     const distance = document.documentElement.scrollHeight - window.innerHeight;
@@ -83,7 +83,7 @@ if (cover) {
 const brands = document.querySelector('.brand-showcase');
 if (brands) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const button = brands.querySelector('button');
+  const marquee = brands.querySelector('.brand-marquee');
   const list = brands.querySelector('[data-brand-sequence]');
   const track = list.parentElement;
 
@@ -103,15 +103,11 @@ if (brands) {
   }
 
   function setMotion() {
-    button.hidden = motion.matches;
+    marquee.tabIndex = motion.matches ? -1 : 0;
     brands.toggleAttribute('data-moving', !motion.matches);
     fillTrack();
   }
 
-  button.addEventListener('click', () => {
-    const paused = brands.toggleAttribute('data-paused');
-    button.setAttribute('aria-label', paused ? 'Resume logo scrolling' : 'Pause logo scrolling');
-  });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       brands.toggleAttribute('data-offscreen', !entry.isIntersecting);
