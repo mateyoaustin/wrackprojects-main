@@ -2,93 +2,199 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14372D">
-  <meta name="description" content="View Wrack Projects installation photos of solar PV, battery backup, solar water heating and borehole pumping systems in Zimbabwe.">
-  <title>Solar, Water and Backup Installation Gallery | Wrack Projects</title>
+  <meta name="theme-color" content="#102f29">
+  <title>Solar, Water &amp; Electrical Projects in Zimbabwe | Wrack Projects</title>
+  <meta name="description" content="See rooftop solar panels, inverters, batteries, pumping systems, solar geysers and lighting in the Wrack Projects installation gallery.">
   <link rel="canonical" href="https://wrackprojects.co.zw/gallery/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wrack Projects">
-  <meta property="og:title" content="Solar, Water and Backup Installation Gallery | Wrack Projects">
-  <meta property="og:description" content="View Wrack Projects installation photos of solar PV, battery backup, solar water heating and borehole pumping systems in Zimbabwe.">
+  <meta property="og:title" content="Solar, Water &amp; Electrical Projects in Zimbabwe | Wrack Projects">
+  <meta property="og:description" content="See rooftop solar panels, inverters, batteries, pumping systems, solar geysers and lighting in the Wrack Projects installation gallery.">
   <meta property="og:url" content="https://wrackprojects.co.zw/gallery/">
-  <link rel="icon" href="../assets/sun-mark.svg" type="image/svg+xml">
+  <meta property="og:image" content="https://wrackprojects.co.zw/assets/wrack-gallery-waterside-array-enhanced-v2.jpg">
+  <meta property="og:image:alt" content="Rooftop solar panels installed by Wrack Projects">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/wrack-icon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="../assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=compact-footer-1">
-  <script src="../script.js?v=quotation-flow-20261213-1" defer></script>
+  <link rel="stylesheet" href="../tokens.css?v=15">
+  <link rel="stylesheet" href="../base.css?v=15">
+  <link rel="stylesheet" href="../styles.css?v=15">
+  <script src="../script.js?v=15" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../index.html"><img src="../assets/sun-mark.svg" width="34" height="34" alt="">Wrack Projects</a>
-      <nav class="desktop-nav" aria-label="Main navigation"><a href="../services.html">Services</a><a href="../index.html#equipment-brands">Solar equipment brands</a><a href="../gallery/index.html">Projects</a><a href="../about.html">About</a><a href="../request-a-quote.html#contact">Contact</a></nav>
-      <a class="button header-cta" href="../request-a-quote.html#contact">Request a quotation</a>
+      <a class="brand" href="../"><img src="../assets/wrack-projects.webp" width="720" height="240" alt="Wrack Projects"></a>
+      <nav class="desktop-nav" aria-label="Main">
+          <a href="../">Home</a>
+          <a href="../services.html">Services</a>
+          <a href="../gallery/" aria-current="page">Projects</a>
+          <a href="../about.html">About</a>
+          <a href="#direct">Contact</a>
+      </nav>
+      <a class="button header-cta" href="../request-a-quote.html">Request a quote <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <details class="mobile-nav">
-        <summary>Menu <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <nav aria-label="Mobile navigation"><a href="../services.html">Services</a><a href="../index.html#equipment-brands">Solar equipment brands</a><a href="../gallery/index.html">Projects</a><a href="../about.html">About</a><a href="../request-a-quote.html#contact">Contact</a></nav>
+        <summary aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></summary>
+        <nav aria-label="Mobile">
+          <a href="../">Home</a>
+          <a href="../services.html">Services</a>
+          <a href="../gallery/" aria-current="page">Projects</a>
+          <a href="../about.html">About</a>
+          <a href="#direct">Contact</a>
+          <a href="../#equipment-brands">Equipment brands</a>
+          <a class="button" href="../request-a-quote.html">Request a quote <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </nav>
       </details>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section id="gallery" class="section shell" aria-labelledby="gallery-title">
-      <div class="section-heading">
-        <h1 id="gallery-title">Projects</h1>
-        <p>Examples of solar PV, battery backup, solar water heating and borehole pumping installations.</p>
+    <section id="gallery" class="shell section">
+      <div class="intro">
+        <h1>Our projects</h1>
+        <p>Explore solar, water and lighting installations in Zimbabwe.</p>
       </div>
       <div class="gallery-grid">
-        <figure class="gallery-item gallery-item-featured">
-          <img src="../assets/wrack-gallery-waterside-array-enhanced-v2.jpg" width="2048" height="1536" alt="Solar PV array installed on a rooftop" loading="lazy" decoding="async">
-          <figcaption><span>Solar PV</span> Rooftop solar installation</figcaption>
+        <figure class="gallery-item">
+          <a class="open-photo" href="../assets/wrack-gallery-waterside-array-enhanced-v2.jpg" aria-label="Enlarge waterside solar array">
+            <img src="../assets/photos/waterside-array-720.webp" width="720" height="540" alt="Solar panels overlooking a marina" fetchpriority="high" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Waterside solar array</h2>
+            <a href="../request-a-quote.html?service=Solar%20PV%20Installation#contact">Get a quote<span class="visually-hidden"> for waterside solar array</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-solar-water-heating-enhanced-v2.jpg" width="2040" height="1536" alt="Solar geysers installed on a rooftop" loading="lazy" decoding="async">
-          <figcaption><span>Water heating</span> Solar geyser installation on a roof</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-inverter-system-enhanced-v2.jpg" aria-label="Enlarge hybrid inverters">
+            <img src="../assets/photos/inverter-system-720.webp" width="720" height="404" alt="Two hybrid inverters and their distribution equipment" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Hybrid inverters</h2>
+            <a href="../request-a-quote.html?service=Battery%20Storage%20and%20Backup#contact">Get a quote<span class="visually-hidden"> for hybrid inverters</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-controls-enhanced-v2.jpg" width="2016" height="908" alt="Decorative wall and chandelier lights displayed on a lighting panel" loading="lazy" decoding="async">
-          <figcaption><span>Decorative lighting</span> Wall and chandelier lighting display</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-water-pumping-enhanced-v2.jpg" aria-label="Enlarge solar pumping and storage">
+            <img src="../assets/photos/water-pumping-720.webp" width="720" height="1599" alt="A technician beside a tank and a solar array at a pumping site" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Solar pumping and storage</h2>
+            <a href="../request-a-quote.html?service=Borehole%20Pumping%20Systems#contact">Get a quote<span class="visually-hidden"> for solar pumping and storage</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-water-pumping-enhanced-v2.jpg" width="908" height="2016" alt="Solar pumping equipment and a water tank" loading="lazy" decoding="async">
-          <figcaption><span>Water systems</span> Solar pumping with water storage</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-solar-water-heating-enhanced-v2.jpg" aria-label="Enlarge rooftop solar geysers">
+            <img src="../assets/photos/solar-water-heating-720.webp" width="720" height="542" alt="Two solar geysers on a corrugated roof" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Rooftop solar geysers</h2>
+            <a href="../request-a-quote.html?service=Solar%20geyser%20or%20water%20heating#contact">Get a quote<span class="visually-hidden"> for rooftop solar geysers</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-inverter-system-enhanced-v2.jpg" width="2472" height="1388" alt="Hybrid inverters installed with electrical distribution equipment" loading="lazy" decoding="async">
-          <figcaption><span>Backup power</span> Hybrid inverter installation</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-controls-enhanced-v2.jpg" aria-label="Enlarge decorative lighting">
+            <img src="../assets/photos/controls-720.webp" width="720" height="324" alt="Wall lights and a chandelier on a lighting display panel" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Decorative lighting</h2>
+            <a href="../request-a-quote.html?service=Decorative%20Lighting%20Installation#contact">Get a quote<span class="visually-hidden"> for decorative lighting</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-battery-storage-enhanced-v2.jpg" width="2016" height="1134" alt="Wall-mounted inverter with battery storage" loading="lazy" decoding="async">
-          <figcaption><span>Energy storage</span> Inverter and battery equipment</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-battery-storage-enhanced-v2.jpg" aria-label="Enlarge battery backup">
+            <img src="../assets/photos/battery-storage-720.webp" width="720" height="405" alt="A wall-mounted inverter connected to two battery units" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Battery backup</h2>
+            <a href="../request-a-quote.html?service=Battery%20Storage%20and%20Backup#contact">Get a quote<span class="visually-hidden"> for battery backup</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-solar-water-heater-installation-enhanced-v2.jpeg" width="2016" height="1134" alt="Solar water heater and storage tank installed on a rooftop" loading="lazy" decoding="async">
-          <figcaption><span>Water heating</span> Solar water heater and rooftop storage tank</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-solar-water-heater-installation-enhanced-v2.jpeg" aria-label="Enlarge solar water heater">
+            <img src="../assets/photos/solar-water-heater-installation-720.webp" width="720" height="405" alt="A technician beside a solar collector and its storage tank" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Solar water heater</h2>
+            <a href="../request-a-quote.html?service=Solar%20geyser%20or%20water%20heating#contact">Get a quote<span class="visually-hidden"> for solar water heater</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="../assets/wrack-gallery-solar-pump-controller-enhanced-v2.jpeg" width="1620" height="2160" alt="Solar pump controller installed beside a circuit breaker" loading="lazy" decoding="async">
-          <figcaption><span>Water pumping</span> Solar pump controller installation</figcaption>
+          <a class="open-photo" href="../assets/wrack-gallery-solar-pump-controller-enhanced-v2.jpeg" aria-label="Enlarge solar pump controller">
+            <img src="../assets/photos/solar-pump-controller-720.webp" width="720" height="960" alt="Pump controller beside a circuit breaker" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Solar pump controller</h2>
+            <a href="../request-a-quote.html?service=Borehole%20Pumping%20Systems#contact">Get a quote<span class="visually-hidden"> for solar pump controller</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a class="open-photo" href="../assets/wrack-gallery-rooftop-pv-enhanced-v2.jpg" aria-label="Enlarge rooftop solar panels">
+            <img src="../assets/photos/rooftop-pv-720.webp" width="720" height="324" alt="Four solar panels mounted on a metal roof" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Rooftop solar panels</h2>
+            <a href="../request-a-quote.html?service=Solar%20PV%20Installation#contact">Get a quote<span class="visually-hidden"> for rooftop solar panels</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <a class="open-photo" href="../assets/wrack-hero-array-enhanced-v2.jpg" aria-label="Enlarge ground-mounted solar array">
+            <img src="../assets/photos/array-720.webp" width="720" height="956" alt="Rows of solar panels on a ground-mounted frame" loading="lazy" decoding="async">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <figcaption>
+            <h2>Ground-mounted solar array</h2>
+            <a href="../request-a-quote.html?service=Solar%20PV%20Installation#contact">Get a quote<span class="visually-hidden"> for ground-mounted solar array</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
         </figure>
       </div>
+      <dialog class="viewer" aria-label="Project photos" aria-describedby="viewer-caption">
+        <button type="button" class="circle" data-close aria-label="Close photo" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+        <div class="viewer-frame"></div>
+        <div class="viewer-bar">
+          <button type="button" class="circle" data-prev aria-label="Previous photo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg></button>
+          <p id="viewer-caption" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" class="circle" data-next aria-label="Next photo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </dialog>
     </section>
   </main>
-  <footer class="site-footer">
+  <footer class="site-footer" id="direct" tabindex="-1">
     <div class="shell footer-grid">
-      <div class="footer-contact-block">
-        <a class="brand footer-brand" href="../index.html#top"><img src="../assets/sun-footer.svg" width="40" height="40" alt="">Wrack Projects</a>
-        <p>Solar, water, security and electrical installations in Zimbabwe.</p>
+      <div>
+        <a class="brand" href="../"><img src="../assets/wrack-projects.webp" width="720" height="240" alt="Wrack Projects"></a>
+        <p>Solar, water, electrical and security installations in Zimbabwe.</p>
       </div>
-      <div class="footer-direct">
-        <h2 class="visually-hidden">Contact</h2>
-        <div class="footer-direct-actions" role="group" aria-label="Direct contact options">
-          <a href="tel:+263715307222" aria-label="Call +263 71 530 7222" title="Call +263 71 530 7222"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1v3.49a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.25 1.02l-2.2 2.21Z"/></svg><span>Call</span></a>
-          <a href="https://wa.me/263715307222" aria-label="WhatsApp Wrack Projects" title="WhatsApp Wrack Projects" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.19L2 22l4.94-1.52A9.96 9.96 0 1 0 12.04 2Zm5.82 14.18c-.25.7-1.45 1.34-2.02 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.82-.38h.59c.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.39-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.08.13.08.76-.17 1.46Z"/></svg><span>WhatsApp</span></a>
-          <a href="mailto:wrackprojects@gmail.com" aria-label="Email wrackprojects@gmail.com" title="Email wrackprojects@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg><span>Email</span></a>
-        </div>
-      </div>
+      <nav aria-label="Footer">
+        <a href="../services.html">Services</a>
+        <a href="../gallery/">Projects</a>
+        <a href="../about.html">About us</a>
+        <a href="../#equipment-brands">Equipment brands</a>
+      </nav>
+      <address>
+        <a href="tel:+263715307222"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H4c-1 0-1 1-1 2a17 17 0 0 0 16 16c1 0 2-.4 2-1.5V16l-5-2-2 2a17 17 0 0 1-6-6l2-2-2-5Z"/></svg> +263 71 530 7222</a>
+        <a href="mailto:wrackprojects@gmail.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg> wrackprojects@gmail.com</a>
+        <a href="https://wa.me/263715307222" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.48 15.19L2 22l4.94-1.52A9.96 9.96 0 1 0 12.04 2Zm5.82 14.18c-.25.7-1.45 1.34-2.02 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.82-.38h.59c.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.17 1.46Z"/></svg> WhatsApp</a>
+      </address>
     </div>
-    <div class="shell footer-bottom"><p class="footer-copyright">© <span id="year">2026</span> Wrack Projects</p><a href="../privacy.html">Privacy notice</a></div>
+    <div class="shell footer-bottom">
+      <span>© <span id="year">2026</span> Wrack Projects</span>
+      <a href="../privacy.html">Privacy notice</a>
+      <a class="back-to-top circle" href="#top" aria-label="Back to top" title="Back to top">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4L5 11m7-7 7 7"/></svg>
+      </a>
+    </div>
   </footer>
-  <button class="back-to-top" type="button" aria-label="Back to top" tabindex="-1" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
 </body>
 </html>
